@@ -15,6 +15,11 @@ class UserFavoritesRepository
     sql = "DELETE FROM user_favorites WHERE id = $1"
     Database.connection.exec_params(sql, [id])
   end
+  
+  def self.delete_by_user_and_model(user_id, model_id)
+    sql = "DELETE FROM user_favorites WHERE user_id = $1 AND model_id = $2"
+    Database.connection.exec_params(sql, [user_id, model_id])
+  end
 
   def self.all_for_user(user_id)
     sql = "SELECT * FROM user_favorites WHERE user_id = $1 ORDER BY created_at DESC"
